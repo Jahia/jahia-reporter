@@ -15,15 +15,12 @@ export const searchForIncidentIssues = async (
 
   const issues = await searchForIssues(githubToken, repository, service);
 
-  // The "Dedup Key" string keeps out the issues that jahia-reporter did not
-  // create, and a pull request, which the query returns as an empty node.
-  // The search also matches an issue whose comments cite the service, so the
-  // line "**Service:**" of the body, or the start of the title, decides.
+  // The search returns a pull request as an empty node, with no body.
+  // The search also matches an issue whose comments cite the service.
   const serviceLine = `**Service:** ${service}`;
   return issues.filter(
     (i) =>
-      i.body &&
-      i.body.includes('Dedup Key') &&
+      i.body?.includes('Dedup Key') &&
       (i.title.startsWith(`${service} - `) ||
         i.body.split('\n').some((line: string) => line.trim() === serviceLine)),
   );

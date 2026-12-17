@@ -248,8 +248,6 @@ class JahiaGitHubIncident extends Command {
     console.log(incidentContent);
 
     this.log('Starting GitHub Incident creation process');
-    // Begin by searching for/retrieving all incident issues of the provided incident service
-    // We will want to find any existing issues (including closed issues) with the same dedup key
     const issues = await searchForIncidentIssues(
       flags.githubToken,
       flags.githubRepository,

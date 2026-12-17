@@ -70,8 +70,6 @@ describe('searchForIncidentIssues', () => {
     expect(issues.map((i) => i.number)).toEqual([270]);
   });
 
-  // Jahia/module-manager#272: a comment of the 8.2.2 incident cited 8.2.3,
-  // so a green 8.2.3 run closed it.
   it('drops the incident issue of another service that the search matched', async () => {
     mockSearchResults([
       {
