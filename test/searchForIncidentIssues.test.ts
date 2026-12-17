@@ -114,6 +114,57 @@ describe('searchForIncidentIssues', () => {
     },
   );
 
+  it('keeps the incident issue of the service after a person renamed it', async () => {
+    mockSearchResults([
+      {
+        body: incidentBody('module-manager-8.2.3'),
+        number: 270,
+        title: '[investigating] module-manager-8.2.3 - 1/33 FAILED test',
+      },
+      {
+        body: incidentBody('module-manager-8.2.3').replaceAll('\n', '\r\n'),
+        number: 271,
+        title: 'Fix the nightly tests of 8.2.3',
+      },
+    ]);
+
+    const issues = await searchForIncidentIssues(
+      'token',
+      'Jahia/module-manager',
+      'module-manager-8.2.3',
+    );
+
+    expect(issues.map((i) => i.number)).toEqual([270, 271]);
+  });
+
+  it('drops a renamed incident issue of another service', async () => {
+    mockSearchResults([
+      {
+        body: incidentBody('module-manager-8.2.2'),
+        number: 272,
+        title: '[investigating] module-manager-8.2.3 and 8.2.2 failures',
+      },
+    ]);
+
+    const issues = await searchForIncidentIssues(
+      'token',
+      'Jahia/module-manager',
+      'module-manager-8.2.3',
+    );
+
+    expect(issues).toEqual([]);
+  });
+
+  it.each(['', '  '])(
+    'refuses the empty service "%s" before any search',
+    async (service) => {
+      await expect(
+        searchForIncidentIssues('token', 'Jahia/module-manager', service),
+      ).rejects.toThrow('--incidentService');
+      expect(mockGraphql).not.toHaveBeenCalled();
+    },
+  );
+
   it('drops a pull request that the search matched', async () => {
     mockSearchResults(
       [
