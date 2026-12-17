@@ -9,13 +9,14 @@ export const searchForIncidentIssues = async (
 ): Promise<any[]> => {
   const issues = await searchForIssues(githubToken, repository, service);
 
+  // The "Dedup Key" string keeps out the issues that jahia-reporter did not
+  // create, and a pull request, which the query returns as an empty node.
   // The search also matches an issue whose comments cite the service, so the
   // title, which starts with the service, decides which issues belong to it.
-  // The "Dedup Key" string keeps out the issues that jahia-reporter did not create.
   return issues.filter(
     (i) =>
-      i.title.startsWith(`${service} - `) &&
       i.body &&
-      i.body.includes('Dedup Key'),
+      i.body.includes('Dedup Key') &&
+      i.title.startsWith(`${service} - `),
   );
 };
