@@ -8,7 +8,7 @@ import {
   getAssigneeFromCustomProperties,
   getProjectByNumber,
   reopenIncidentIssue,
-  searchForIssues,
+  searchForIncidentIssues,
 } from '../../utils/github/index.js';
 import {
   processIncidentFromMessage,
@@ -248,21 +248,14 @@ class JahiaGitHubIncident extends Command {
     console.log(incidentContent);
 
     this.log('Starting GitHub Incident creation process');
-    // Begin by searching for/retrieving all issues matching the provided incident service
-    // We will want to find any existing issues (including closed issues) with the same dedup key
-    let issues = await searchForIssues(
+    const issues = await searchForIncidentIssues(
       flags.githubToken,
       flags.githubRepository,
       flags.incidentService,
     );
     this.log(
-      `Found ${issues.length} issues for service ${flags.incidentService}`,
+      `Found ${issues.length} incident issues for service ${flags.incidentService}`,
     );
-
-    // Filter down to only issues created by Jahia Reporter
-    // Only keeping issues containing the "Dedup Key" string
-    // This to avoid getting in the list issues unrelated to incidents
-    issues = issues.filter((i) => i.body && i.body.includes('Dedup Key'));
 
     let currentIssue = null;
     if (issues.length === 0) {

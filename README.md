@@ -105,6 +105,9 @@ Issues are assigned to users and project boards based on a configuration stored 
 A deduplication key (dedup key) is generated for each incident to avoid duplicate issues being created for the same test failure.
 
 When running, the command will search for all existing issues (OPEN or CLOSED) for that service within the provide repository.
+An issue belongs to the service when its body has the line `**Service:** <service>`, or when its title starts with the name of the service, then a space, a hyphen and a space.
+The command writes both in each issue it creates, such as the title `testnotif2 - 1/10 FAILED test during test execution`.
+When `--incidentService` is empty, the command stops with an error before it searches the issues.
 
 - If it does not find any existing GitHub Issues and failures are present in the test report, it will create a new GitHub Issue
 - If existing GitHub Issues are found for the service:
@@ -167,7 +170,7 @@ Incident Content:
   assignee: 'Fgerthoffert'
 }
 Starting GitHub Incident creation process
-Found 1 issues for service testnotif2
+Found 1 incident issues for service testnotif2
 Total number of existing issues for service testnotif2: 1
 Number of issues CLOSED referencing dedupKey 350a1efb-1f19-5a49-a312-3e853acbbdcf: 0
 Matching issue []

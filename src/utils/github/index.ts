@@ -5,4 +5,5 @@ export * from './getAnnotations.js';
 export * from './getAssigneeFromCustomProperties.js';
 export * from './getProjectByNumber.js';
 export * from './reopenIncidentIssue.js';
+export * from './searchForIncidentIssues.js';
 export * from './searchForIssues.js';
