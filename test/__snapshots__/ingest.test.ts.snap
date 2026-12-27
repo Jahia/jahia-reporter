@@ -7398,63 +7398,49 @@ exports[`Test report ingestion JUnit XML 1`] = `
           "tests": [
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testFormDisplayInLive",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testFormResults",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testAddNewStep",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testCreateFormInBuilder",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testPublishForm",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testAddElementWithLogics",
               "status": "SKIP",
               "time": 0,
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testSearchFormInLibrary",
               "status": "SKIP",
               "time": 0,
@@ -7536,9 +7522,7 @@ at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:249)
             },
             {
               "classname": "org.jahia.modules.forms.tests.FormEnd2EndTest",
-              "failures": [
-                undefined,
-              ],
+              "failures": [],
               "name": "testAddElementWithValidation",
               "status": "SKIP",
               "time": 0,

@@ -81,6 +81,7 @@ describe('Spec file and error of a failed test', () => {
   it('reads as passed a JUnit testcase that holds no failure and no error', async () => {
     const jrRun = await ingestReport('xml', path.resolve(__dirname, './assets/junit-no-failure'), log)
     expect(jrRun.reports[0].testsuites[0].tests.map((test) => test.status)).toEqual(['PASS', 'PASS'])
+    expect(jrRun.reports[0].testsuites[0].tests.map((test) => test.failures)).toEqual([[], []])
   })
 
   it('reads as failed a JUnit testcase that holds a failure after its output', async () => {
@@ -89,11 +90,16 @@ describe('Spec file and error of a failed test', () => {
       ['FAIL', 'expected 1 to equal 2'],
       ['FAIL', 'expected 3 to equal 4'],
     ])
+    expect(jrRun.reports[0].testsuites[0].tests.map((test) => test.failures)).toEqual([
+      [expect.stringContaining('AssertionError: expected 1 to equal 2')],
+      [expect.stringContaining('AssertionError: expected 3 to equal 4')],
+    ])
   })
 
   it('reads as skipped a JUnit testcase that holds a skipped element after its output', async () => {
     const jrRun = await ingestReport('xml', path.resolve(__dirname, './assets/junit-output-then-skipped'), log)
     expect(jrRun.reports[0].testsuites[0].tests.map((test) => test.status)).toEqual(['SKIP'])
+    expect(jrRun.reports[0].testsuites[0].tests[0].failures).toEqual([])
   })
 
   it('reads the error of a failed test of a JUnit report that names no spec file', async () => {

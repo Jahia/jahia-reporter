@@ -145,7 +145,7 @@ describe('parseTestsFromReports', () => {
       expect(result[0].status).toBe('SKIP');
     });
 
-    it('should parse a pending test as skipped', () => {
+    it.each(['pending', 'PENDING'])('parses %s as skipped', (status) => {
       const jrRun = createJRRun([
         {
           failures: 0,
@@ -163,7 +163,7 @@ describe('parseTestsFromReports', () => {
                 {
                   failures: [],
                   name: 'should be pending',
-                  status: 'pending',
+                  status,
                   time: 0,
                 },
               ],
