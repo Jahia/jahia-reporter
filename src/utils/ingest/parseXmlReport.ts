@@ -1,21 +1,13 @@
+import type { Element } from 'xml-js';
+
 import { basename } from 'node:path';
 
 import { JRReport, JRRun } from '../../types/index.js';
 
 // The first failure or error of a test, with its message and its stack
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const buildError = (elements: any[]) => {
-  const failure = elements.find(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (e: any) => e.name === 'failure' || e.name === 'error',
-  );
-  if (failure === undefined) {
-    return {};
-  }
-
+const buildError = (failure: Element) => {
   const stack: string = (failure.elements ?? [])
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .map((e: any) => e.cdata ?? e.text ?? '')
+    .map((e) => e.cdata ?? e.text ?? '')
     .join('');
   return {
     error: {
@@ -31,26 +23,25 @@ const buildTest = (xmlTests: any) =>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   xmlTests.map((t: any) => {
     // The children of a testcase give its status, whatever their order
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const children = new Set((t.elements ?? []).map((e: any) => e.name));
-    let status =
-      children.has('failure') || children.has('error') ? 'FAIL' : 'PASS';
-    if (children.has('skipped')) {
+    const children: Element[] = (t.elements ?? []).filter(
+      (e: Element) => e.type === 'element',
+    );
+    const failures = children.filter(
+      (e) => e.name === 'failure' || e.name === 'error',
+    );
+    let status = failures.length > 0 ? 'FAIL' : 'PASS';
+    if (children.some((e) => e.name === 'skipped')) {
       status = 'SKIP';
     }
 
-    if (children.has('pending')) {
+    if (children.some((e) => e.name === 'pending')) {
       status = 'PENDING';
     }
 
     return {
       ...t.attributes,
-      ...(status === 'FAIL' ? buildError(t.elements) : {}),
-      failures:
-        t.elements === undefined
-          ? []
-          : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            t.elements.map((f: any) => JSON.stringify(f.elements)),
+      ...(status === 'FAIL' ? buildError(failures[0]) : {}),
+      failures: failures.map((f) => JSON.stringify(f.elements)),
       status,
       time: Math.round(t.attributes.time),
     };

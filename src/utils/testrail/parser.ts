@@ -153,6 +153,7 @@ export function parseTestsFromReports(
           // Check if test is skipped even without failures
           if (
             testcase.status === 'SKIP' ||
+            testcase.status === 'PENDING' ||
             testcase.status === 'skipped' ||
             testcase.status === 'pending'
           ) {
